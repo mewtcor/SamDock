@@ -44,15 +44,46 @@
       user-select: none;
     }
 
-    .mono {
-      font-family: var(--mono);
+    /* =========================================================
+       Wallpaper Backdrop (only visible on wallpaper themes)
+       ========================================================= */
+    .wallpapers, .wallpaper, .shade {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      pointer-events: none;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
+    .wallpapers {
+      display: none;
+      z-index: 0;
     }
 
+    .wallpaper {
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    .wallpaper.active {
+      opacity: 1;
+    }
+
+    .shade {
+      background:
+        linear-gradient(0deg, rgba(3,8,18,.94), rgba(3,8,18,.38) 40%, rgba(3,8,18,.2) 76%),
+        linear-gradient(90deg, rgba(3,8,18,.32), transparent 65%);
+    }
+
+    /* =========================================================
+       Base Layout: Theme 1 — Swiss / Dieter Rams (default)
+       ========================================================= */
     main {
+      position: relative;
+      z-index: 1;
       width: 100vw;
       height: 100vh;
       display: flex;
@@ -62,7 +93,6 @@
       border: 1px solid var(--hairline);
     }
 
-    /* Top Hardware Telemetry Bar */
     header {
       display: flex;
       align-items: center;
@@ -86,6 +116,17 @@
       border-radius: 50%;
       background: var(--accent);
       margin-right: 0.85vw;
+      flex-shrink: 0;
+    }
+
+    .brand-leaf {
+      display: none;
+      width: 1.35vw;
+      height: 1.35vw;
+      border: 2px solid white;
+      border-radius: 60% 10% 60% 10%;
+      transform: rotate(-35deg);
+      margin-right: 0.7vw;
       flex-shrink: 0;
     }
 
@@ -114,6 +155,10 @@
       color: var(--accent);
     }
 
+    .clock-wrap {
+      text-align: right;
+    }
+
     .clock-time {
       color: var(--fg-strong);
       font-weight: 600;
@@ -121,7 +166,10 @@
       letter-spacing: 0.06em;
     }
 
-    /* Strict Swiss 12-Column Middle Grid (8 / 4) */
+    .clock-date-inline {
+      display: none;
+    }
+
     .stage {
       flex: 1;
       min-height: 0;
@@ -204,7 +252,6 @@
       text-transform: uppercase;
     }
 
-    /* Right Status Panel */
     .status-panel {
       padding: 4.4vh 3vw;
       background: var(--panel);
@@ -286,13 +333,19 @@
       text-transform: uppercase;
     }
 
-    /* Tactile Hardware Selector Strip */
+    .dock-wrap {
+      flex-shrink: 0;
+    }
+
+    .dock-label {
+      display: none;
+    }
+
     .dock {
       display: flex;
       width: 100%;
       height: 27vh;
       border-top: 1px solid var(--hairline);
-      flex-shrink: 0;
     }
 
     .tile {
@@ -310,6 +363,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
       cursor: pointer;
       outline: none;
       transition: background-color 140ms ease, color 140ms ease;
@@ -373,6 +427,10 @@
       border-color: var(--accent-fg);
     }
 
+    .tile-symbol {
+      display: none;
+    }
+
     .tile-foot {
       min-width: 0;
       width: 100%;
@@ -407,12 +465,353 @@
       opacity: 0.82;
     }
 
-    /* Notice Toast */
+    .classic-footer {
+      display: none;
+    }
+
+    /* =========================================================
+       Theme 2 — Nature Glass (classic rotating wallpapers)
+       ========================================================= */
+    body[data-theme="nature-glass"] {
+      background: #06111b;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body[data-theme="nature-glass"] .wallpapers {
+      display: block;
+    }
+
+    body[data-theme="nature-glass"] main {
+      background: transparent;
+      border: 0;
+      padding: 5.1vh 5.4vw 5vh;
+      justify-content: flex-start;
+    }
+
+    body[data-theme="nature-glass"] header {
+      padding: 0;
+      border-bottom: 0;
+      align-items: flex-start;
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    body[data-theme="nature-glass"] .brand-dot {
+      display: none;
+    }
+
+    body[data-theme="nature-glass"] .brand-leaf {
+      display: inline-block;
+    }
+
+    body[data-theme="nature-glass"] .brand-title {
+      font-size: 1.45vw;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    body[data-theme="nature-glass"] .telemetry-sys,
+    body[data-theme="nature-glass"] .telemetry-fmt {
+      display: none;
+    }
+
+    body[data-theme="nature-glass"] .telemetry > span + span {
+      margin-left: 0;
+    }
+
+    body[data-theme="nature-glass"] .clock-time {
+      display: block;
+      font-size: 1.4vw;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    body[data-theme="nature-glass"] .clock-date-inline {
+      display: block;
+      padding-top: 0.55vw;
+      font-size: 0.78vw;
+      letter-spacing: 0.02em;
+      font-weight: 400;
+      color: #eef2f6;
+    }
+
+    body[data-theme="nature-glass"] .stage {
+      display: block;
+      flex: 0 0 auto;
+      margin-top: auto;
+      margin-bottom: 5.6vh;
+      min-height: 17vh;
+    }
+
+    body[data-theme="nature-glass"] .hero {
+      padding: 0;
+      border-right: 0;
+      display: block;
+    }
+
+    body[data-theme="nature-glass"] .hero-eyebrow,
+    body[data-theme="nature-glass"] .hero-actions,
+    body[data-theme="nature-glass"] .status-panel {
+      display: none;
+    }
+
+    body[data-theme="nature-glass"] .hero-title {
+      font-size: 4.8vw;
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -0.055em;
+      margin: 0 0 0.7vw;
+      text-shadow: 0 2px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    body[data-theme="nature-glass"] .hero-meta {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1.25vw;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #eef2f6;
+    }
+
+    body[data-theme="nature-glass"] .dock-label {
+      display: block;
+      font-size: 1.1vw;
+      font-weight: 600;
+      margin: 0 0 1.4vw 0.2vw;
+      color: #ffffff;
+    }
+
+    body[data-theme="nature-glass"] .dock {
+      height: auto;
+      align-items: flex-start;
+      padding: 1.2vw 1.5vw 2.4vw;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 1.8vw;
+      background: rgba(8, 13, 23, 0.48);
+    }
+
+    body[data-theme="nature-glass"] .tile {
+      height: 8.3vw;
+      border: 0;
+      border-right: 0;
+      border-radius: 1vw;
+      padding: 0;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 0.8vw 1.8vw rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    body[data-theme="nature-glass"] .tile + .tile {
+      margin-left: 1.7vw;
+    }
+
+    body[data-theme="nature-glass"] .tile:focus,
+    body[data-theme="nature-glass"] .tile.is-active,
+    body[data-theme="nature-glass"] .tile:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 0 0.25vw #ffffff, 0 1.2vw 2.4vw rgba(0, 0, 0, 0.6);
+      z-index: 2;
+      color: #ffffff;
+    }
+
+    body[data-theme="nature-glass"] .tile.stremio { background: linear-gradient(145deg, #614ed3, #281a74); }
+    body[data-theme="nature-glass"] .tile.mewttv { background: linear-gradient(145deg, #f2b134, #8a5a08); color: #1a1203; }
+    body[data-theme="nature-glass"] .tile.mewttv:focus,
+    body[data-theme="nature-glass"] .tile.mewttv.is-active,
+    body[data-theme="nature-glass"] .tile.mewttv:hover { color: #1a1203; }
+    body[data-theme="nature-glass"] .tile.youtube { background: linear-gradient(145deg, #ff3434, #b90816); }
+    body[data-theme="nature-glass"] .tile.netflix { background: linear-gradient(145deg, #202020, #050505); }
+    body[data-theme="nature-glass"] .tile.netflix .tile-symbol { color: #e50914; }
+    body[data-theme="nature-glass"] .tile.prime { background: linear-gradient(145deg, #278dcc, #075182); }
+    body[data-theme="nature-glass"] .tile.disney { background: linear-gradient(145deg, #253c9b, #07153f); }
+    body[data-theme="nature-glass"] .tile.appletv { background: linear-gradient(145deg, #292a2c, #050505); }
+
+    body[data-theme="nature-glass"] .tile-head,
+    body[data-theme="nature-glass"] .tile-code {
+      display: none;
+    }
+
+    body[data-theme="nature-glass"] .tile-symbol {
+      display: block;
+      font-size: 3.1vw;
+      font-weight: 700;
+      letter-spacing: -0.08em;
+    }
+
+    body[data-theme="nature-glass"] .tile.prime .tile-symbol {
+      font-size: 1.85vw;
+      letter-spacing: -0.06em;
+    }
+
+    body[data-theme="nature-glass"] .tile.disney .tile-symbol,
+    body[data-theme="nature-glass"] .tile.appletv .tile-symbol {
+      font-size: 2.7vw;
+    }
+
+    body[data-theme="nature-glass"] .tile-foot {
+      position: absolute;
+      top: calc(100% + 0.62vw);
+      left: 0;
+      width: 100%;
+    }
+
+    body[data-theme="nature-glass"] .tile-name {
+      font-size: 1.05vw;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
+    }
+
+    body[data-theme="nature-glass"] .classic-footer {
+      display: flex;
+      justify-content: space-between;
+      color: #e0e5e9;
+      font-size: 0.85vw;
+      margin-top: 2.1vw;
+    }
+
+    /* =========================================================
+       Compact Theme Picker Overlay (Up arrow from dock)
+       ========================================================= */
+    #themePicker {
+      position: fixed;
+      z-index: 20;
+      top: 8.2vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 66vw;
+      max-width: 980px;
+      background: rgba(14, 15, 18, 0.96);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+      padding: 2vh 2vw 2.2vh;
+      display: none;
+    }
+
+    #themePicker.open {
+      display: block;
+    }
+
+    .picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1.4vh;
+      margin-bottom: 1.6vh;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 0.92vw;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .picker-title {
+      color: var(--fg-strong);
+      font-weight: 700;
+    }
+
+    .picker-hint {
+      color: var(--muted);
+    }
+
+    .picker-list {
+      display: flex;
+      width: 100%;
+    }
+
+    .theme-card {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--hairline);
+      background: #14161b;
+      color: var(--fg);
+      padding: 1.6vh 1.4vw;
+      text-align: left;
+      font-family: var(--sans);
+      cursor: pointer;
+      outline: none;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .theme-card + .theme-card {
+      margin-left: 1.2vw;
+    }
+
+    .theme-card:focus,
+    .theme-card.is-selected {
+      border-color: var(--accent);
+      background: #1b1d24;
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .theme-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1vh;
+    }
+
+    .theme-swatch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--hairline-strong);
+      padding: 2px;
+      background: #0c0d0f;
+    }
+
+    .theme-swatch-bg {
+      width: 1.5vw;
+      height: 0.9vw;
+      display: block;
+    }
+
+    .theme-swatch-accent {
+      width: 0.7vw;
+      height: 0.9vw;
+      display: block;
+    }
+
+    .theme-badge {
+      font-family: var(--mono);
+      font-size: 0.78vw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .theme-badge.is-saved {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .theme-card-name {
+      font-size: 1.25vw;
+      font-weight: 600;
+      color: var(--fg-strong);
+      margin-bottom: 0.5vh;
+    }
+
+    .theme-card-desc {
+      font-size: 0.88vw;
+      line-height: 1.35;
+      color: var(--muted-soft);
+    }
+
+    /* =========================================================
+       Notice Toast
+       ========================================================= */
     #notice {
       position: fixed;
-      z-index: 10;
+      z-index: 30;
       left: 50%;
-      bottom: 30vh;
+      top: 9.2vh;
       transform: translateX(-50%);
       background: #14161b;
       border: 1px solid var(--accent);
@@ -427,22 +826,46 @@
       white-space: nowrap;
     }
 
+    body[data-theme="nature-glass"] #notice {
+      top: auto;
+      bottom: 21%;
+      background: #11283b;
+      border: 1px solid #a8d2da;
+      border-radius: 0.7vw;
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 0;
+    }
+
     #notice.show {
       opacity: 1;
     }
   </style>
 </head>
-<body>
+<body data-theme="swiss-rams">
+  <div class="wallpapers" id="wallpapers" aria-hidden="true">
+    <div class="wallpaper active" data-src="wallpaper-lake.jpg"></div>
+    <div class="wallpaper" data-src="wallpaper-coast.jpg"></div>
+    <div class="wallpaper" data-src="wallpaper-forest.jpg"></div>
+    <div class="wallpaper" data-src="wallpaper-aurora.jpg"></div>
+    <div class="wallpaper" data-src="wallpaper-meadow.jpg"></div>
+    <div class="wallpaper" data-src="wallpaper-desert.jpg"></div>
+    <div class="shade"></div>
+  </div>
+
   <main>
     <header>
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-title">MEWTTV // DECK-01</span>
+        <span class="brand-leaf" aria-hidden="true"></span>
+        <span id="brandTitle" class="brand-title">MEWTTV // DECK-01</span>
       </div>
       <div class="telemetry">
-        <span>SYS: <strong id="sysMode">TV READY</strong></span>
-        <span id="channelFormat">2160P UHD</span>
-        <span id="time" class="clock-time">--:--</span>
+        <span class="telemetry-sys">SYS: <strong id="sysMode">TV READY</strong></span>
+        <span id="channelFormat" class="telemetry-fmt">2160P DV</span>
+        <span class="clock-wrap">
+          <span id="time" class="clock-time">--:--</span>
+          <small id="dateInline" class="clock-date-inline">&nbsp;</small>
+        </span>
       </div>
     </header>
 
@@ -451,11 +874,11 @@
         <div id="heroEyebrow" class="hero-eyebrow">CH 01 — STREMIO</div>
         <div class="hero-body">
           <h1 id="shelfTitle" class="hero-title">Stremio</h1>
-          <p id="shelfDescription" class="hero-meta">YOUR FILMS AND SHOWS.</p>
+          <p id="shelfDescription" class="hero-meta">Your films and shows.</p>
         </div>
         <div class="hero-actions">
           <button id="launchBtn" class="action-primary" type="button" tabindex="-1">&#9654; LAUNCH</button>
-          <span class="action-secondary">&#9664; &#9654; SELECT &middot; ENTER OPEN</span>
+          <span class="action-secondary">&#9664; &#9654; SELECT &middot; &#9650; THEME &middot; ENTER OPEN</span>
         </div>
       </div>
 
@@ -475,27 +898,78 @@
       </aside>
     </section>
 
-    <nav class="dock" id="dock" aria-label="Apps"></nav>
+    <div class="dock-wrap">
+      <div class="dock-label">Apps</div>
+      <nav class="dock" id="dock" aria-label="Apps"></nav>
+    </div>
+
+    <footer class="classic-footer">
+      <span>&#9664; &#9654; Browse &nbsp;&nbsp; &#9650; Themes &nbsp;&nbsp; Select Open</span>
+      <span>Nature Home</span>
+    </footer>
   </main>
+
+  <section id="themePicker" role="dialog" aria-label="Select Theme" aria-hidden="true">
+    <div class="picker-header">
+      <span class="picker-title">THEME SELECTOR</span>
+      <span class="picker-hint">&#9664; &#9654; PREVIEW &middot; ENTER SAVE &middot; &#9660; CANCEL</span>
+    </div>
+    <div id="pickerList" class="picker-list"></div>
+  </section>
 
   <div id="notice" role="status" aria-live="polite"></div>
 
   <script>
-    var favorites = [
-      { name: 'Stremio', code: 'STREMIO', format: '2160P DV', brand: 'stremio', description: 'Your films and shows.', matches: ['stremio'], id: 'IkWsFHtOY9.Stremio' },
-      { name: 'MewtTV', code: 'MEWTTV', format: '2160P HDR', brand: 'mewttv', description: 'Your Real-Debrid player.', matches: ['mewttv'], id: 'mewttv0001.MewtTV', sticky: true },
-      { name: 'YouTube', code: 'YOUTUBE', format: '2160P60', brand: 'youtube', description: 'Watch what you love.', matches: ['youtube'], id: '9Ur5IzDKqV.TizenYouTube' },
-      { name: 'Netflix', code: 'NETFLIX', format: '2160P DV', brand: 'netflix', description: 'Stories for every mood.', matches: ['netflix'], id: 'org.tizen.netflix-app' },
-      { name: 'Prime Video', code: 'PRIME', format: '2160P HDR', brand: 'prime', description: 'Films, series and more.', matches: ['prime video', 'amazon prime'], id: 'org.tizen.primevideo' },
-      { name: 'Disney+', code: 'DISNEY+', format: '2160P DV', brand: 'disney', description: 'A world of stories.', matches: ['disney+'], id: 'MCmYXNxgcu.DisneyPlus' },
-      { name: 'Apple TV', code: 'TV+', format: '2160P DV', brand: 'appletv', description: 'Originals and favourites.', matches: ['apple tv', 'appletv'], id: 'com.samsung.tv.aria-video' }
+    var THEME_STORAGE_KEY = 'samdock_theme';
+    var THEMES = [
+      {
+        id: 'swiss-rams',
+        name: 'Swiss / Rams',
+        brandTitle: 'MEWTTV // DECK-01',
+        tag: 'DECK-01',
+        description: 'Matte dark grid, 1px hairlines, signal-orange focus strip.',
+        swatch: '#ff4d00',
+        bgSwatch: '#0e0f12',
+        wallpapers: false
+      },
+      {
+        id: 'nature-glass',
+        name: 'Nature Glass',
+        brandTitle: 'Home',
+        tag: 'CLASSIC',
+        description: 'Rotating nature wallpapers with frosted glass app dock.',
+        swatch: '#f2b134',
+        bgSwatch: '#0b1e2d',
+        wallpapers: true
+      }
     ];
+
+    var favorites = [
+      { name: 'Stremio', symbol: 'S', code: 'STREMIO', format: '2160P DV', brand: 'stremio', description: 'Your films and shows.', matches: ['stremio'], id: 'IkWsFHtOY9.Stremio' },
+      { name: 'MewtTV', symbol: 'm', code: 'MEWTTV', format: '2160P HDR', brand: 'mewttv', description: 'Your Real-Debrid player.', matches: ['mewttv'], id: 'mewttv0001.MewtTV', sticky: true },
+      { name: 'YouTube', symbol: '\u25b6', code: 'YOUTUBE', format: '2160P60', brand: 'youtube', description: 'Watch what you love.', matches: ['youtube'], id: '9Ur5IzDKqV.TizenYouTube' },
+      { name: 'Netflix', symbol: 'N', code: 'NETFLIX', format: '2160P DV', brand: 'netflix', description: 'Stories for every mood.', matches: ['netflix'], id: 'org.tizen.netflix-app' },
+      { name: 'Prime Video', symbol: 'prime video', code: 'PRIME', format: '2160P HDR', brand: 'prime', description: 'Films, series and more.', matches: ['prime video', 'amazon prime'], id: 'org.tizen.primevideo' },
+      { name: 'Disney+', symbol: 'Disney+', code: 'DISNEY+', format: '2160P DV', brand: 'disney', description: 'A world of stories.', matches: ['disney+'], id: 'MCmYXNxgcu.DisneyPlus' },
+      { name: 'Apple TV', symbol: 'tv+', code: 'TV+', format: '2160P DV', brand: 'appletv', description: 'Originals and favourites.', matches: ['apple tv', 'appletv'], id: 'com.samsung.tv.aria-video' }
+    ];
+
     var installed = [];
     var isTv = !!(window.tizen && tizen.application);
     var activeIndex = 0;
+    var savedThemeId = 'swiss-rams';
+    var pickerOpen = false;
+    var pickerIndex = 0;
+    var pickerClosedAt = 0;
+    var wallpapersLoaded = false;
+    var wallpaperTimer = null;
+    var currentWallpaper = 0;
+
     var dock = document.getElementById('dock');
     var notice = document.getElementById('notice');
     var launchBtn = document.getElementById('launchBtn');
+    var themePicker = document.getElementById('themePicker');
+    var pickerList = document.getElementById('pickerList');
     var noticeTimer;
 
     function pad2(n) {
@@ -507,6 +981,143 @@
       notice.className = 'show';
       clearTimeout(noticeTimer);
       noticeTimer = setTimeout(function () { notice.className = ''; }, 4000);
+    }
+
+    function themeById(id) {
+      for (var i = 0; i < THEMES.length; i++) {
+        if (THEMES[i].id === id) { return THEMES[i]; }
+      }
+      return THEMES[0];
+    }
+
+    function themeIndexById(id) {
+      for (var i = 0; i < THEMES.length; i++) {
+        if (THEMES[i].id === id) { return i; }
+      }
+      return 0;
+    }
+
+    function readSavedTheme() {
+      try {
+        var stored = window.localStorage && localStorage.getItem(THEME_STORAGE_KEY);
+        if (stored) { return themeById(stored).id; }
+      } catch (e) {}
+      return THEMES[0].id;
+    }
+
+    function writeSavedTheme(id) {
+      savedThemeId = themeById(id).id;
+      try {
+        if (window.localStorage) { localStorage.setItem(THEME_STORAGE_KEY, savedThemeId); }
+      } catch (e) {}
+    }
+
+    function ensureWallpapers() {
+      if (wallpapersLoaded) { return; }
+      var slides = document.querySelectorAll('.wallpaper');
+      for (var i = 0; i < slides.length; i++) {
+        var src = slides[i].getAttribute('data-src');
+        if (src) { slides[i].style.backgroundImage = "url('" + src + "')"; }
+      }
+      wallpapersLoaded = true;
+    }
+
+    function syncWallpaperTimer(enabled) {
+      if (enabled) {
+        ensureWallpapers();
+        if (!wallpaperTimer) {
+          var slides = document.querySelectorAll('.wallpaper');
+          wallpaperTimer = setInterval(function () {
+            slides[currentWallpaper].classList.remove('active');
+            currentWallpaper = (currentWallpaper + 1) % slides.length;
+            slides[currentWallpaper].classList.add('active');
+          }, 60000);
+        }
+      } else if (wallpaperTimer) {
+        clearInterval(wallpaperTimer);
+        wallpaperTimer = null;
+      }
+    }
+
+    function applyTheme(id) {
+      var theme = themeById(id);
+      document.body.setAttribute('data-theme', theme.id);
+      document.getElementById('brandTitle').textContent = theme.brandTitle;
+      document.title = theme.id === 'nature-glass' ? 'Nature Home' : 'MewtTV // Deck-01';
+      syncWallpaperTimer(!!theme.wallpapers);
+    }
+
+    function renderThemePicker() {
+      pickerList.textContent = '';
+      THEMES.forEach(function (theme, index) {
+        var card = document.createElement('button');
+        var isSaved = theme.id === savedThemeId;
+        card.type = 'button';
+        card.className = 'theme-card' + (index === pickerIndex ? ' is-selected' : '');
+        card.innerHTML =
+          '<div class="theme-card-top">' +
+            '<span class="theme-swatch" aria-hidden="true">' +
+              '<span class="theme-swatch-bg"></span>' +
+              '<span class="theme-swatch-accent"></span>' +
+            '</span>' +
+            '<span class="theme-badge"></span>' +
+          '</div>' +
+          '<div class="theme-card-name"></div>' +
+          '<div class="theme-card-desc"></div>';
+        card.querySelector('.theme-swatch-bg').style.background = theme.bgSwatch;
+        card.querySelector('.theme-swatch-accent').style.background = theme.swatch;
+        var badge = card.querySelector('.theme-badge');
+        badge.textContent = isSaved ? 'ACTIVE' : theme.tag;
+        if (isSaved) { badge.classList.add('is-saved'); }
+        card.querySelector('.theme-card-name').textContent = theme.name;
+        card.querySelector('.theme-card-desc').textContent = theme.description;
+
+        card.addEventListener('focus', function () {
+          pickerIndex = index;
+          var cards = pickerList.querySelectorAll('.theme-card');
+          for (var i = 0; i < cards.length; i++) {
+            if (i === index) { cards[i].classList.add('is-selected'); }
+            else { cards[i].classList.remove('is-selected'); }
+          }
+          applyTheme(theme.id);
+        });
+        card.addEventListener('click', function () {
+          pickerIndex = index;
+          commitThemePicker();
+        });
+        pickerList.appendChild(card);
+      });
+    }
+
+    function openThemePicker() {
+      pickerOpen = true;
+      pickerIndex = themeIndexById(savedThemeId);
+      renderThemePicker();
+      themePicker.classList.add('open');
+      themePicker.setAttribute('aria-hidden', 'false');
+      var cards = pickerList.querySelectorAll('.theme-card');
+      if (cards[pickerIndex]) { cards[pickerIndex].focus(); }
+    }
+
+    function closeThemePicker(revert) {
+      pickerOpen = false;
+      pickerClosedAt = Date.now();
+      themePicker.classList.remove('open');
+      themePicker.setAttribute('aria-hidden', 'true');
+      if (revert) { applyTheme(savedThemeId); }
+      setTimeout(function () {
+        if (pickerOpen) { return; }
+        var dockButtons = dock.querySelectorAll('button');
+        if (dockButtons[activeIndex]) { dockButtons[activeIndex].focus(); }
+      }, 0);
+    }
+
+    function commitThemePicker() {
+      var chosen = THEMES[pickerIndex] || THEMES[0];
+      writeSavedTheme(chosen.id);
+      applyTheme(chosen.id);
+      closeThemePicker(false);
+      showNotice('Theme: ' + chosen.name);
     }
 
     function appFor(item) {
@@ -521,6 +1132,7 @@
     }
 
     function launch(item) {
+      if (pickerOpen || Date.now() - pickerClosedAt < 300) { return; }
       if (!isTv) { showNotice('PC preview. App launching works on the TV.'); return; }
       var app = appFor(item);
       if (!app) { showNotice(item.name + ' is not installed on this TV. Find it in Samsung Apps.'); return; }
@@ -539,9 +1151,9 @@
 
       activeIndex = index;
 
-      document.getElementById('heroEyebrow').textContent = 'CH ' + chNum + ' — ' + item.code;
+      document.getElementById('heroEyebrow').textContent = 'CH ' + chNum + ' \u2014 ' + item.code;
       document.getElementById('shelfTitle').textContent = item.name;
-      document.getElementById('shelfDescription').textContent = missing ? 'NOT INSTALLED ON THIS TV' : item.description;
+      document.getElementById('shelfDescription').textContent = missing ? 'Not installed on this TV' : item.description;
       document.getElementById('channelFormat').textContent = item.format;
 
       var readout = document.getElementById('statusReadout');
@@ -588,8 +1200,10 @@
         button.type = 'button';
         button.innerHTML =
           '<span class="tile-head"><span class="tile-index"></span><span class="tile-led" aria-hidden="true"></span></span>' +
+          '<span class="tile-symbol"></span>' +
           '<span class="tile-foot"><span class="tile-name"></span><span class="tile-code"></span></span>';
         button.querySelector('.tile-index').textContent = pad2(index + 1);
+        button.querySelector('.tile-symbol').textContent = item.symbol;
         button.querySelector('.tile-name').textContent = item.name;
         button.querySelector('.tile-code').textContent = item.code;
 
@@ -614,12 +1228,14 @@
         document.getElementById('installedCount').textContent = favorites.length + ' CHANNELS';
       }
 
-      var buttons = dock.querySelectorAll('button');
-      if (buttons[activeIndex]) {
-        buttons[activeIndex].focus();
-      } else if (buttons[0]) {
-        activeIndex = 0;
-        buttons[0].focus();
+      if (!pickerOpen) {
+        var buttons = dock.querySelectorAll('button');
+        if (buttons[activeIndex]) {
+          buttons[activeIndex].focus();
+        } else if (buttons[0]) {
+          activeIndex = 0;
+          buttons[0].focus();
+        }
       }
       updateStage(activeIndex);
     }
@@ -630,6 +1246,8 @@
       document.getElementById('time').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
       document.getElementById('date').textContent =
         days[now.getDay()] + ' ' + now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+      document.getElementById('dateInline').textContent =
+        now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
     }
 
     launchBtn.addEventListener('click', function () {
@@ -641,7 +1259,32 @@
     document.addEventListener('keydown', function (event) {
       var key = event.key || '';
       var code = event.keyCode || event.which || 0;
-      if (code === 37 || code === 39 || key === 'ArrowLeft' || key === 'ArrowRight') {
+
+      if (pickerOpen) {
+        if (code === 37 || code === 39 || key === 'ArrowLeft' || key === 'ArrowRight') {
+          var cards = Array.prototype.slice.call(pickerList.querySelectorAll('.theme-card'));
+          if (cards.length) {
+            var pStep = (code === 39 || key === 'ArrowRight') ? 1 : -1;
+            pickerIndex = (pickerIndex + pStep + cards.length) % cards.length;
+            cards[pickerIndex].focus();
+          }
+          event.preventDefault();
+        } else if (code === 13 || key === 'Enter') {
+          event.preventDefault();
+          event.stopPropagation();
+          commitThemePicker();
+        } else if (code === 40 || code === 27 || code === 10009 || key === 'ArrowDown' || key === 'Escape') {
+          event.preventDefault();
+          event.stopPropagation();
+          closeThemePicker(true);
+        }
+        return;
+      }
+
+      if (code === 38 || key === 'ArrowUp') {
+        event.preventDefault();
+        openThemePicker();
+      } else if (code === 37 || code === 39 || key === 'ArrowLeft' || key === 'ArrowRight') {
         var buttons = Array.prototype.slice.call(dock.querySelectorAll('button'));
         var index = buttons.indexOf(document.activeElement);
         if (index === -1) { index = activeIndex; }
@@ -661,6 +1304,8 @@
       }
     });
 
+    savedThemeId = readSavedTheme();
+    applyTheme(savedThemeId);
     updateClock();
     setInterval(updateClock, 10000);
     renderDock();

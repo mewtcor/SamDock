@@ -6,7 +6,7 @@ Use `src/` as the working app. A desktop browser previews the layout, while a si
 
 1. Edit `src/index.html` or an asset in `src/`.
 2. Open `src/index.html` in a desktop browser.
-3. Use the left and right arrow keys to move between the seven channel tiles. Press Enter (or click `▶ LAUNCH`) to select one. You should see a notice that app launching works on the TV.
+3. Use the left and right arrow keys to move between the seven channel tiles. Press Enter (or click `▶ LAUNCH`) to select one. Press Up to open the Theme Picker (Left/Right live-previews themes, Enter saves to `localStorage`, Down cancels). You should see a notice that app launching works on the TV.
 
 The `preview/` directory is a copy, not a separate implementation. If you share that directory after a change, copy the changed app files from `src/` into `preview/` first.
 
