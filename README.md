@@ -4,6 +4,8 @@ SamDock contains Nature Home (`MEWTTV // DECK-01`), a separate app launcher for 
 
 ![Nature Home desktop preview](docs/images/nature-home-preview.png)
 
+![Theme Switcher overlay](docs/images/theme-switcher-preview.png)
+
 The project is plain HTML, CSS, and JavaScript. It has no npm package or build script, and the app makes no runtime network request. The local workflow is in [How to develop and test Nature Home](docs/development.md). The proposed work is in [Next development steps](docs/next-steps.md). Project instructions for Claude are in [CLAUDE.md](CLAUDE.md).
 
 ## Project files
