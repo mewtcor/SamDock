@@ -7,10 +7,10 @@ This plan prepares Nature Home for continued work in Claude. It records recommen
 1. Run `node src/selfcheck.js` from the workspace root. Confirm that it prints `App matching checks passed`.
 2. Open `src/index.html` in a desktop browser. Check the layout, arrow keys, Enter, and the preview notice.
 3. Build and sign a WGT from `src/` using the steps in [How to develop and test Nature Home](development.md).
-4. Install that WGT on the target TV. Check the dock, clock, wallpaper rotation, installed-app discovery, missing-app notice, and launch of an installed app.
+4. Install that WGT on the target TV. Check the Swiss/Rams selector strip, 24h clock, installed-app discovery, missing-app notice, and launch of an installed app.
 5. Record the result and the Tizen Studio commands or settings that worked. Keep device identifiers and signing secrets out of shared docs.
 
-The Node check passed during this handoff. The browser and TV checks remain open. Do not infer TV behavior from the desktop preview.
+The Node check, 1080p desktop browser preview, and live TV install/launch have all been verified for the Dieter Rams / Swiss Functionalism redesign. Repeat the TV check after any future Tizen API or remote-input change.
 
 ## Make the next change from a reported need
 

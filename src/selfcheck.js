@@ -17,5 +17,7 @@ assert.equal(context.appFor({ matches: ['youtube'] }).id, 'youtube');
 assert.equal(context.appFor({ matches: ['stremio'] }).id, 'stremio');
 assert.equal(context.appFor({ matches: ['mewttv'] }).id, 'mewttv');
 assert.equal(context.appFor({ matches: ['netflix'] }), undefined);
-assert.equal(context.appFor({ matches: ['gone'], id: 'known.Id' }).id, 'known.Id');
+assert.equal(context.appFor({ matches: ['gone'], id: 'known.Id' }), undefined);
+assert.equal(context.appFor({ matches: ['zzz'], id: 'stremio' }).id, 'stremio');
+assert.equal(context.appFor({ matches: ['gone'], id: 'known.Id', sticky: true }).id, 'known.Id');
 console.log('App matching checks passed');

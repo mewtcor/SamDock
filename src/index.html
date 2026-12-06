@@ -3,84 +3,504 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nature Home</title>
+  <title>MewtTV // Deck-01</title>
   <style>
-    :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; overflow: hidden; background: #06111b; color: white; }
-    .wallpaper, .shade { position: fixed; top: 0; right: 0; bottom: 0; left: 0; }
-    .wallpaper { background-size: cover; background-position: center; opacity: 0; transition: opacity 2s ease; }
-    .wallpaper.active { opacity: 1; }
-    .shade { background: linear-gradient(0deg, rgba(3,8,18,.94), rgba(3,8,18,.38) 40%, rgba(3,8,18,.2) 76%), linear-gradient(90deg, rgba(3,8,18,.32), transparent 65%); }
-    main { position: relative; height: 100vh; padding: 5.1vh 5.4vw 5vh; display: flex; flex-direction: column; }
-    header { display: flex; align-items: start; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: .6vw; font-weight: 600; letter-spacing: -.02em; font-size: 1.45vw; }
-    .brand-mark { width: 1.35vw; height: 1.35vw; border: 2px solid white; border-radius: 60% 10% 60% 10%; transform: rotate(-35deg); }
-    .clock { text-align: right; font-size: 1.4vw; line-height: 1; font-weight: 600; }
-    .clock small { display: block; padding-top: .55vw; font-size: .78vw; letter-spacing: .02em; font-weight: 400; }
-    .shelf { margin-top: auto; margin-bottom: 5.6vh; min-height: 17vh; }
-    .shelf h1 { font-size: 4.8vw; line-height: 1.05; font-weight: 600; letter-spacing: -.055em; margin: 0 0 .7vw; text-shadow: 0 2px 22px #0005; }
-    .shelf p { font-size: 1.25vw; margin: 0; color: #eef2f6; }
-    .dock-label { font-size: 1.1vw; font-weight: 600; margin: 0 0 1.4vw .2vw; }
-    .dock { display: flex; width: 100%; align-items: flex-start; padding: 1.2vw 1.5vw 2.4vw; border: 1px solid rgba(255,255,255,.2); border-radius: 1.8vw; background: rgba(8,13,23,.48); }
-    .tile { border: 0; color: white; flex: 1; min-width: 0; height: 8.3vw; border-radius: 1vw; padding: 0; display: flex; justify-content: center; align-items: center; font: inherit; position: relative; outline: none; box-shadow: 0 .8vw 1.8vw #0006; transition: transform .18s ease, box-shadow .18s ease; }
-    .tile + .tile { margin-left: 1.7vw; }
-    .tile:focus, .tile:hover { transform: scale(1.04); box-shadow: 0 0 0 .25vw white, 0 1.2vw 2.4vw #0009; z-index: 2; }
-    .tile .symbol { font-size: 3.1vw; font-weight: 700; letter-spacing: -.08em; }
-    .tile.prime .symbol { font-size: 2.25vw; letter-spacing: -.08em; }
-    .tile.disney .symbol, .tile.appletv .symbol { font-size: 2.7vw; }
-    .tile .name { position: absolute; top: calc(100% + .62vw); left: 0; width: 100%; text-align: center; font-size: 1.05vw; font-weight: 600; text-shadow: 0 1px 5px #000a; }
-    .tile .status { display: none; }
-    .tile.stremio { background: linear-gradient(145deg, #614ed3, #281a74); }
-    .tile.mewttv { background: linear-gradient(145deg, #f2b134, #8a5a08); color: #1a1203; }
-    .tile.youtube { background: linear-gradient(145deg, #ff3434, #b90816); }
-    .tile.netflix { background: linear-gradient(145deg, #202020, #050505); }
-    .tile.netflix .symbol { color: #e50914; }
-    .tile.prime { background: linear-gradient(145deg, #278dcc, #075182); }
-    .tile.disney { background: linear-gradient(145deg, #253c9b, #07153f); }
-    .tile.appletv { background: linear-gradient(145deg, #292a2c, #050505); }
-    .tile.missing { opacity: .55; }
-    footer { display: flex; justify-content: space-between; color: #e0e5e9; font-size: .85vw; margin-top: 2.1vw; }
-    #notice { position: fixed; z-index: 10; left: 50%; bottom: 21%; transform: translateX(-50%); background: #11283b; border: 1px solid #a8d2da; border-radius: .7vw; padding: 1vw 1.4vw; font-size: 1vw; opacity: 0; transition: opacity .2s; pointer-events: none; }
-    #notice.show { opacity: 1; }
+    :root {
+      color-scheme: dark;
+      --bg: #0e0f12;
+      --panel: #111216;
+      --cell: #121316;
+      --hairline: #262930;
+      --hairline-strong: #3a3e48;
+      --fg: #e6e8ec;
+      --fg-strong: #ffffff;
+      --muted: #8a909e;
+      --muted-soft: #9aa1b0;
+      --dim: #636977;
+      --dot-idle: #363a44;
+      --bar-track: #23262e;
+      --accent: #ff4d00;
+      --accent-fg: #0c0d0f;
+      --ok: #4ade80;
+      --warn: #f87171;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    main {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+    }
+
+    /* Top Hardware Telemetry Bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.1vh 3.2vw;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--mono);
+      font-size: 1.05vw;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-dot {
+      width: 0.72vw;
+      height: 0.72vw;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 0.85vw;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--fg-strong);
+    }
+
+    .telemetry {
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .telemetry > span + span {
+      margin-left: 2.2vw;
+    }
+
+    .telemetry strong {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .telemetry strong.preview {
+      color: var(--accent);
+    }
+
+    .clock-time {
+      color: var(--fg-strong);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+    }
+
+    /* Strict Swiss 12-Column Middle Grid (8 / 4) */
+    .stage {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .hero {
+      padding: 4.4vh 3.4vw;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--mono);
+      font-size: 1.05vw;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .hero-body {
+      min-width: 0;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 5.2vw;
+      line-height: 1.04;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--fg-strong);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-meta {
+      margin: 1.8vh 0 0;
+      font-family: var(--mono);
+      font-size: 1.18vw;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .action-primary {
+      border: 0;
+      padding: 1.35vh 2.1vw;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-family: var(--mono);
+      font-size: 1.05vw;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .action-secondary {
+      margin-left: 1.1vw;
+      padding: 1.25vh 1.6vw;
+      border: 1px solid var(--hairline-strong);
+      color: #d4d8e0;
+      font-family: var(--mono);
+      font-size: 1vw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Right Status Panel */
+    .status-panel {
+      padding: 4.4vh 3vw;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .status-label {
+      font-family: var(--mono);
+      font-size: 0.98vw;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .status-metric {
+      min-width: 0;
+    }
+
+    .status-readout {
+      font-family: var(--mono);
+      font-size: 3.4vw;
+      line-height: 1.1;
+      font-weight: 300;
+      color: var(--fg-strong);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    .status-readout.is-missing {
+      color: var(--warn);
+    }
+
+    .status-bar {
+      width: 100%;
+      height: 0.85vh;
+      min-height: 6px;
+      background: var(--bar-track);
+      margin-top: 2vh;
+      overflow: hidden;
+    }
+
+    .status-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--accent);
+      transition: width 160ms ease, background-color 160ms ease;
+    }
+
+    .status-bar-fill.is-missing {
+      width: 14%;
+      background: var(--warn);
+    }
+
+    .status-activity {
+      margin-top: 1.6vh;
+      font-family: var(--mono);
+      font-size: 0.95vw;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-date {
+      border-top: 1px solid var(--hairline);
+      padding-top: 1.8vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.92vw;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    /* Tactile Hardware Selector Strip */
+    .dock {
+      display: flex;
+      width: 100%;
+      height: 27vh;
+      border-top: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .tile {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      border-right: 1px solid var(--hairline);
+      border-radius: 0;
+      padding: 2.2vh 1.4vw;
+      background: var(--cell);
+      color: #d4d8e0;
+      font-family: var(--sans);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .tile:last-child {
+      border-right: 0;
+    }
+
+    .tile:focus,
+    .tile.is-active {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .tile:hover:not(:focus):not(.is-active) {
+      background: #181a20;
+    }
+
+    .tile.missing {
+      opacity: 0.52;
+    }
+
+    .tile-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tile-index {
+      font-family: var(--mono);
+      font-size: 0.95vw;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      opacity: 0.55;
+    }
+
+    .tile:focus .tile-index,
+    .tile.is-active .tile-index {
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    .tile-led {
+      width: 0.58vw;
+      height: 0.58vw;
+      border-radius: 50%;
+      background: var(--dot-idle);
+      flex-shrink: 0;
+    }
+
+    .tile.missing .tile-led {
+      background: transparent;
+      border: 1px solid var(--warn);
+    }
+
+    .tile:focus .tile-led,
+    .tile.is-active .tile-led {
+      background: var(--accent-fg);
+      border-color: var(--accent-fg);
+    }
+
+    .tile-foot {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .tile-name {
+      display: block;
+      font-size: 1.45vw;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile-code {
+      display: block;
+      margin-top: 0.55vh;
+      font-family: var(--mono);
+      font-size: 0.85vw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile:focus .tile-code,
+    .tile.is-active .tile-code {
+      opacity: 0.82;
+    }
+
+    /* Notice Toast */
+    #notice {
+      position: fixed;
+      z-index: 10;
+      left: 50%;
+      bottom: 30vh;
+      transform: translateX(-50%);
+      background: #14161b;
+      border: 1px solid var(--accent);
+      color: var(--fg-strong);
+      padding: 1.3vh 1.8vw;
+      font-family: var(--mono);
+      font-size: 1.02vw;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 180ms ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    #notice.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
-  <div class="wallpaper active" style="background-image:url('wallpaper-lake.png')"></div>
-  <div class="wallpaper" style="background-image:url('wallpaper-coast.png')"></div>
-  <div class="wallpaper" style="background-image:url('wallpaper-forest.png')"></div>
-  <div class="shade"></div>
   <main>
     <header>
-      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> Home</div>
-      <div class="clock"><span id="time">--:--</span><small id="date">&nbsp;</small></div>
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">MEWTTV // DECK-01</span>
+      </div>
+      <div class="telemetry">
+        <span>SYS: <strong id="sysMode">TV READY</strong></span>
+        <span id="channelFormat">2160P UHD</span>
+        <span id="time" class="clock-time">--:--</span>
+      </div>
     </header>
-    <section class="shelf">
-      <h1 id="shelfTitle">Stremio</h1>
-      <p id="shelfDescription">Your films and shows.</p>
+
+    <section class="stage" aria-live="polite">
+      <div class="hero">
+        <div id="heroEyebrow" class="hero-eyebrow">CH 01 — STREMIO</div>
+        <div class="hero-body">
+          <h1 id="shelfTitle" class="hero-title">Stremio</h1>
+          <p id="shelfDescription" class="hero-meta">YOUR FILMS AND SHOWS.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="launchBtn" class="action-primary" type="button" tabindex="-1">&#9654; LAUNCH</button>
+          <span class="action-secondary">&#9664; &#9654; SELECT &middot; ENTER OPEN</span>
+        </div>
+      </div>
+
+      <aside class="status-panel">
+        <div id="statusLabel" class="status-label">CHANNEL STATUS</div>
+        <div class="status-metric">
+          <div id="statusReadout" class="status-readout">READY</div>
+          <div class="status-bar">
+            <div id="statusBarFill" class="status-bar-fill"></div>
+          </div>
+          <div id="statusActivity" class="status-activity">APP ID: IkWsFHtOY9.Stremio</div>
+        </div>
+        <div class="status-date">
+          <span id="date">--- ---- -- --</span>
+          <span id="installedCount">7 CHANNELS</span>
+        </div>
+      </aside>
     </section>
-    <section>
-      <div class="dock-label">Apps</div>
-      <div class="dock" id="dock"></div>
-    </section>
-    <footer><span>◀ ▶ Browse &nbsp;&nbsp; Select Open</span><span>Nature Home</span></footer>
+
+    <nav class="dock" id="dock" aria-label="Apps"></nav>
   </main>
+
   <div id="notice" role="status" aria-live="polite"></div>
+
   <script>
     var favorites = [
-      { name: 'Stremio', symbol: 'S', brand: 'stremio', description: 'Your films and shows.', matches: ['stremio'] },
-      { name: 'MewtTV', symbol: 'm', brand: 'mewttv', description: 'Your Real-Debrid player.', matches: ['mewttv'], id: 'mewttv0001.MewtTV' },
-      { name: 'YouTube', symbol: '▶', brand: 'youtube', description: 'Watch what you love.', matches: ['youtube'] },
-      { name: 'Netflix', symbol: 'N', brand: 'netflix', description: 'Stories for every mood.', matches: ['netflix'] },
-      { name: 'Prime Video', symbol: 'prime video', brand: 'prime', description: 'Films, series and more.', matches: ['prime video', 'amazon prime'] },
-      { name: 'Disney+', symbol: 'Disney+', brand: 'disney', description: 'A world of stories.', matches: ['disney+'] },
-      { name: 'Apple TV', symbol: 'tv+', brand: 'appletv', description: 'Originals and favourites.', matches: ['apple tv', 'appletv'] }
+      { name: 'Stremio', code: 'STREMIO', format: '2160P DV', brand: 'stremio', description: 'Your films and shows.', matches: ['stremio'], id: 'IkWsFHtOY9.Stremio' },
+      { name: 'MewtTV', code: 'MEWTTV', format: '2160P HDR', brand: 'mewttv', description: 'Your Real-Debrid player.', matches: ['mewttv'], id: 'mewttv0001.MewtTV', sticky: true },
+      { name: 'YouTube', code: 'YOUTUBE', format: '2160P60', brand: 'youtube', description: 'Watch what you love.', matches: ['youtube'], id: '9Ur5IzDKqV.TizenYouTube' },
+      { name: 'Netflix', code: 'NETFLIX', format: '2160P DV', brand: 'netflix', description: 'Stories for every mood.', matches: ['netflix'], id: 'org.tizen.netflix-app' },
+      { name: 'Prime Video', code: 'PRIME', format: '2160P HDR', brand: 'prime', description: 'Films, series and more.', matches: ['prime video', 'amazon prime'], id: 'org.tizen.primevideo' },
+      { name: 'Disney+', code: 'DISNEY+', format: '2160P DV', brand: 'disney', description: 'A world of stories.', matches: ['disney+'], id: 'MCmYXNxgcu.DisneyPlus' },
+      { name: 'Apple TV', code: 'TV+', format: '2160P DV', brand: 'appletv', description: 'Originals and favourites.', matches: ['apple tv', 'appletv'], id: 'com.samsung.tv.aria-video' }
     ];
     var installed = [];
     var isTv = !!(window.tizen && tizen.application);
+    var activeIndex = 0;
     var dock = document.getElementById('dock');
     var notice = document.getElementById('notice');
+    var launchBtn = document.getElementById('launchBtn');
     var noticeTimer;
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : '' + n;
+    }
 
     function showNotice(message) {
       notice.textContent = message;
@@ -88,14 +508,18 @@
       clearTimeout(noticeTimer);
       noticeTimer = setTimeout(function () { notice.className = ''; }, 4000);
     }
+
     function appFor(item) {
       return installed.find(function (app) {
+        return app.id === item.id; // verified launch id
+      }) || installed.find(function (app) {
         return item.matches.indexOf((app.name || '').toLowerCase()) !== -1;
       }) || installed.find(function (app) {
         var name = (app.name || '').toLowerCase();
         return item.matches.some(function (part) { return name.indexOf(part) !== -1; });
-      }) || (item.id ? { id: item.id, name: item.name } : undefined); // known app id: launch even if the cached list missed it
+      }) || (item.sticky ? { id: item.id, name: item.name } : undefined); // known app id: launch even if the cached list missed it
     }
+
     function launch(item) {
       if (!isTv) { showNotice('PC preview. App launching works on the TV.'); return; }
       var app = appFor(item);
@@ -106,56 +530,152 @@
         });
       } catch (error) { showNotice('Could not open ' + item.name + ': ' + error.message); }
     }
+
+    function updateStage(index) {
+      var item = favorites[index];
+      var app = appFor(item);
+      var missing = isTv && !app;
+      var chNum = pad2(index + 1);
+
+      activeIndex = index;
+
+      document.getElementById('heroEyebrow').textContent = 'CH ' + chNum + ' — ' + item.code;
+      document.getElementById('shelfTitle').textContent = item.name;
+      document.getElementById('shelfDescription').textContent = missing ? 'NOT INSTALLED ON THIS TV' : item.description;
+      document.getElementById('channelFormat').textContent = item.format;
+
+      var readout = document.getElementById('statusReadout');
+      var barFill = document.getElementById('statusBarFill');
+      var activity = document.getElementById('statusActivity');
+
+      if (!isTv) {
+        readout.textContent = 'PREVIEW';
+        readout.className = 'status-readout';
+        barFill.className = 'status-bar-fill';
+        activity.textContent = 'APP ID: ' + item.id;
+      } else if (missing) {
+        readout.textContent = 'MISSING';
+        readout.className = 'status-readout is-missing';
+        barFill.className = 'status-bar-fill is-missing';
+        activity.textContent = 'INSTALL VIA SAMSUNG APPS';
+      } else {
+        readout.textContent = 'READY';
+        readout.className = 'status-readout';
+        barFill.className = 'status-bar-fill';
+        activity.textContent = 'APP ID: ' + app.id;
+      }
+
+      var buttons = dock.querySelectorAll('button');
+      for (var i = 0; i < buttons.length; i++) {
+        if (i === index) {
+          buttons[i].classList.add('is-active');
+        } else {
+          buttons[i].classList.remove('is-active');
+        }
+      }
+    }
+
     function renderDock() {
+      var readyCount = 0;
       dock.textContent = '';
-      favorites.forEach(function (item) {
+
+      favorites.forEach(function (item, index) {
         var button = document.createElement('button');
         var app = appFor(item);
-        button.className = 'tile ' + item.brand + (isTv && !app ? ' missing' : '');
+        if (!isTv || app) { readyCount++; }
+
+        button.className = 'tile ' + item.brand + (isTv && !app ? ' missing' : '') + (index === activeIndex ? ' is-active' : '');
         button.type = 'button';
-        button.innerHTML = '<span class="symbol"></span><span><span class="name"></span><span class="status"></span></span>';
-        button.querySelector('.symbol').textContent = item.symbol;
-        button.querySelector('.name').textContent = item.name;
-        button.querySelector('.status').textContent = isTv ? (app ? 'Open app' : 'Not installed') : 'Preview';
-        button.addEventListener('click', function () { launch(item); });
+        button.innerHTML =
+          '<span class="tile-head"><span class="tile-index"></span><span class="tile-led" aria-hidden="true"></span></span>' +
+          '<span class="tile-foot"><span class="tile-name"></span><span class="tile-code"></span></span>';
+        button.querySelector('.tile-index').textContent = pad2(index + 1);
+        button.querySelector('.tile-name').textContent = item.name;
+        button.querySelector('.tile-code').textContent = item.code;
+
+        button.addEventListener('click', function () {
+          updateStage(index);
+          launch(item);
+        });
         button.addEventListener('focus', function () {
-          document.getElementById('shelfTitle').textContent = item.name;
-          document.getElementById('shelfDescription').textContent = isTv && !app ? 'Not installed on this TV' : item.description;
+          updateStage(index);
         });
         dock.appendChild(button);
       });
-      dock.querySelector('button').focus();
+
+      var sysMode = document.getElementById('sysMode');
+      if (isTv) {
+        sysMode.textContent = 'TV READY';
+        sysMode.className = '';
+        document.getElementById('installedCount').textContent = readyCount + '/' + favorites.length + ' ONLINE';
+      } else {
+        sysMode.textContent = 'PREVIEW';
+        sysMode.className = 'preview';
+        document.getElementById('installedCount').textContent = favorites.length + ' CHANNELS';
+      }
+
+      var buttons = dock.querySelectorAll('button');
+      if (buttons[activeIndex]) {
+        buttons[activeIndex].focus();
+      } else if (buttons[0]) {
+        activeIndex = 0;
+        buttons[0].focus();
+      }
+      updateStage(activeIndex);
     }
+
     function updateClock() {
       var now = new Date();
-      document.getElementById('time').textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      document.getElementById('date').textContent = now.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' });
+      var days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      document.getElementById('time').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      document.getElementById('date').textContent =
+        days[now.getDay()] + ' ' + now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
     }
+
+    launchBtn.addEventListener('click', function () {
+      var buttons = dock.querySelectorAll('button');
+      if (buttons[activeIndex]) { buttons[activeIndex].focus(); }
+      launch(favorites[activeIndex]);
+    });
+
     document.addEventListener('keydown', function (event) {
-      if (event.keyCode === 37 || event.keyCode === 39) {
+      var key = event.key || '';
+      var code = event.keyCode || event.which || 0;
+      if (code === 37 || code === 39 || key === 'ArrowLeft' || key === 'ArrowRight') {
         var buttons = Array.prototype.slice.call(dock.querySelectorAll('button'));
         var index = buttons.indexOf(document.activeElement);
-        buttons[(index + (event.keyCode === 39 ? 1 : -1) + buttons.length) % buttons.length].focus();
+        if (index === -1) { index = activeIndex; }
+        var step = (code === 39 || key === 'ArrowRight') ? 1 : -1;
+        var next = (index + step + buttons.length) % buttons.length;
+        buttons[next].focus();
         event.preventDefault();
-      }
-      if (event.keyCode === 13 && document.activeElement.tagName === 'BUTTON') {
+      } else if (code === 13 || key === 'Enter') {
         event.preventDefault();
-        document.activeElement.click();
+        var dockButtons = dock.querySelectorAll('button');
+        if (dockButtons[activeIndex]) {
+          dockButtons[activeIndex].focus();
+          dockButtons[activeIndex].click();
+        } else {
+          launch(favorites[activeIndex]);
+        }
       }
     });
+
     updateClock();
     setInterval(updateClock, 10000);
-    var wallpapers = document.querySelectorAll('.wallpaper');
-    var currentWallpaper = 0;
-    setInterval(function () {
-      wallpapers[currentWallpaper].classList.remove('active');
-      currentWallpaper = (currentWallpaper + 1) % wallpapers.length;
-      wallpapers[currentWallpaper].classList.add('active');
-    }, 60000);
     renderDock();
+
     if (isTv) {
-      try { tizen.application.getAppsInfo(function (apps) { installed = apps; renderDock(); }, function () { showNotice('Could not read installed apps.'); }); }
-      catch (error) { showNotice('Could not read installed apps: ' + error.message); }
+      try {
+        tizen.application.getAppsInfo(function (apps) {
+          installed = apps;
+          renderDock();
+        }, function () {
+          showNotice('Could not read installed apps.');
+        });
+      } catch (error) {
+        showNotice('Could not read installed apps: ' + error.message);
+      }
     }
   </script>
 </body>
